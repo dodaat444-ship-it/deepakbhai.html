@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganpati Electronics & Furniture | Jalna</title>
+    <!-- FontAwesome Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Luxury Blue & White Theme Variables */
+        :root {
+            --primary-blue: #0A2540;
+            --accent-blue: #0071e3;
+            --pure-white: #ffffff;
+            --light-bg: #f5f7fa;
+            --text-dark: #1d1d1f;
+            --text-muted: #636366;
+            --deal-orange: #ff4500;
+            --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            --transition-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- RELIABLE MODERN AMBIENT BACKGROUND --- */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(125deg, #f5f7fa 0%, #e4ecf7 50%, #ffffff 100%);
+            z-index: -2;
+        }
+        
+        .ambient-orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,113,227,0.06) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+            top: -200px;
+            right: -200px;
+            animation: floatOrb 12s infinite alternate var(--transition-smooth);
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-60px, 40px) scale(1.05); }
+        }
+
+        /* --- COMPULSORY ENTRANCE ANIMATIONS --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 0.8s forwards var(--transition-smooth);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- HEADER NAVIGATION --- */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .ganpati-circle-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--pure-white);
+            border: 1.5px solid #e62e2d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-main-txt {
+            color: #e62e2d;
+            font-family: 'Arial Black', sans-serif;
+            font-weight: 900;
+            font-size: 10px;
+            line-height: 1;
+        }
+
+        .logo-sub-txt {
+            color: #e62e2d;
+            font-size: 4px;
+            font-weight: bold;
+        }
+
+        .logo-title {
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .logo-title span {
+            color: var(--accent-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(0, 113, 227, 0.08);
+            color: var(--accent-blue);
+        }
+
+        /* --- CONTENT SECTION ARCHITECTURE --- */
+        section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 0 60px 0;
+        }
+
+        /* --- PAGE 1: HERO HOME VIEW --- */
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .hero-left h1 {
+            font-size: 3.5rem;
+            color: var(--primary-blue);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero-left p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* --- BEST DEALS LIVE BANNER --- */
+        .deals-ticker {
+            background: linear-gradient(90deg, #ff4500, #ff8c00);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 69, 0, 0.2);
+        }
+
+        .hero-btn {
+            background-color: var(--accent-blue);
+            color: var(--pure-white);
+            padding: 14px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,113,227,0.3);
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-right-display img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* --- INTERACTIVE ROW BUTTONS (OPENS IN NEW TAB) --- */
+        .interactive-filter-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .filter-chip-link {
+            background: var(--pure-white);
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+
+        .filter-chip-link i {
+            color: var(--accent-blue);
+        }
+
+        .filter-chip-link:hover {
+            background-color: var(--primary-blue);
+            color: var(--pure-white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(10,37,64,0.15);
+        }
+
+        .filter-chip-link:hover i {
+            color: var(--pure-white);
+        }
+
+        /* --- PAGES 2 & 3: GRID SHOWCASE AND IMAGES --- */
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .luxury-appliance-card {
+            background: var(--pure-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: transform 0.4s var(--transition-smooth);
+        }
+
+        .luxury-appliance-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* High-Quality Premium Image Containers */
+        .appliance-image-frame {
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background-color: #eaeaea;
+        }
+
+        .appliance-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .luxury-appliance-card:hover .appliance-image-frame img {
+            transform: scale(1.06);
+        }
+
+        .appliance-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--deal-orange);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(255,69,0,0.3);
+        }
+
+        .appliance-info {
+            padding: 25px;
+        }
+
+        .appliance-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .appliance-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .explore-deal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .explore-deal-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* --- PAGE 4: CONTACT & SHOWROOM MAP --- */
+        .contact-layout-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--pure-white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-details-box h3 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+        }
+
+        .contact-row-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .contact-row-item .icon-wrapper {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(0,113,227,0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-blue);
+        }
+
+        .social-media-channels {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .social-channel-btn {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-channel-btn:hover {
+            background-color: var(--accent-blue);
+            color: var(--pure-white);
+            transform: translateY(-3px);
+        }
+
+        .map-embed-frame iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: none;
+            border-radius: 16px;
+        }
+
+        /* --- LUXURY FOOTER --- */
+        footer {
+            background: var(--primary-blue);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-layout, .contact-layout-split { grid-template-columns: 1fr; }
+            nav { display: none; }
+            .hero-left h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+    <div class="ambient-orb"></div>
+
+    <!-- Navigation Header Layer -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo-box">
+                <div class="ganpati-circle-logo">
+                    <div class="logo-main-txt">GANPATi</div>
+                    <div class="logo-sub-txt">Electronics</div>
+                </div>
+                <div class="logo-title">Ganpati <span>Retail</span></div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#appliances">Appliances</a></li>
+                    <li><a href="#electronics">Electronics & Furniture</a></li>
+                    <li><a href="#showroom">Find Showroom</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= PAGE 1: HOME SECTION ================= -->
+    <section id="home" class="animate-on-scroll">
+        <div class="hero-layout">
+            <div class="hero-left">
+                <div class="deals-ticker">
+                    <i class="fa-solid fa-fire"></i> LIVE BEST DEALS: Up to 40% OFF on Summer Cooling Systems!
+                </div>
+                <h1>The Art of Smart Living.</h1>
+                <p>Welcome to Ganpati Electronics & Furniture, Jalna's premier retail showroom. Explore high-performance smart products, home appliances, and interior elements carefully selected to enhance your lifestyle.</p>
+                <a href="#appliances" class="hero-btn">Explore Mega Deals</a>
+            </div>
+            <div class="hero-right-display">
+                <!-- Main Showroom Hero Image Link -->
+                <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=600&q=80" alt="Premium Showroom Layout">
+            </div>
+        </div>
+
+        <!-- INTERACTIVE ROW BUTTONS - NOW OPENS IN A NEW TAB PERFECTLY -->
+        <div class="interactive-filter-row">
+            <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="filter-chip-link"><i class="fa-solid fa-wind"></i> Air Coolers Bed Rock Deal</a>
+            <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="filter-chip-link"><i class="fa-solid fa-snowflake"></i> Inverter AC Smart Deal</a>
+            <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="filter-chip-link"><i class="fa-solid fa-temperature-arrow-down"></i> Luxury Fridges Matrix</a>
+            <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="filter-chip-link"><i class="fa-solid fa-tv"></i> Smart 4K UHD Quantum TV</a>
+            <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="filter-chip-link"><i class="fa-solid fa-mobile-screen"></i> Flagship Smartphones</a>
+            <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="filter-chip-link"><i class="fa-solid fa-couch"></i> Handcrafted Furniture Sets</a>
+        </div>
+    </section>
+
+    <!-- ================= PAGE 2: COOLING APPLIANCES SECTION ================= -->
+    <section id="appliances" class="animate-on-scroll">
+        <h2 class="section-title">Signature Cooling Technology</h2>
+        <p class="section-subtitle">Best Deals ongoing on performance cooling appliances built for hot Indian summers.</p>
+        
+        <div class="showcase-grid">
+            <!-- Cooler Card with Precise Image Link -->
+            <div class="luxury-appliance-card">
+                <div class="appliance-image-frame">
+                    <span class="appliance-tag">SAVE 25%</span>
+                    <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=500&q=80" alt="High-Airflow Desert Cooler">
+                </div>
+                <div class="appliance-info">
+                    <h3>Evaporative Desert Coolers</h3>
+                    <p>Heavy duty air delivery systems optimized with high-density honeycomb eco-pads for crisp, clean cooling.</p>
+                    <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="explore-deal-btn">Claim Offer Link <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <!-- AC Card with Precise Image Link -->
+            <div class="luxury-appliance-card">
+                <div class="appliance-image-frame">
+                    <span class="appliance-tag">BEST SELLER</span>
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=500&q=80" alt="Smart Inverter Air Conditioner">
+                </div>
+                <div class="appliance-info">
+                    <h3>Smart Inverter ACs</h3>
+                    <p>High-energy saving smart air conditioning platforms engineered with whisper-quiet variable compressors.</p>
+                    <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="explore-deal-btn">Claim Offer Link <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <!-- Fridge Card with Precise Image Link -->
+            <div class="luxury-appliance-card">
+                <div class="appliance-image-frame">
+                    <span class="appliance-tag">40% OFF ON REFRIGERATORS</span>
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=500&q=80" alt="Luxury Refrigerator">
+                </div>
+                <div class="appliance-info">
+                    <h3>Advanced Luxury Fridges</h3>
+                    <p>Multi-door frost-free refrigeration structures with smart thermal conversion arrays to keep food perfectly fresh.</p>
+                    <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="explore-deal-btn">Claim Offer Link <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PAGE 3: DIGITAL SYSTEMS & FURNITURE SECTION ================= -->
+    <section id="electronics" class="animate-on-scroll">
+        <h2 class="section-title">Digital & Living Ecosystems</h2>
+        <p class="section-subtitle">Immersive entertainment displays, next-gen mobile systems, and signature interior spaces.</p>
+        
+        <div class="showcase-grid">
+            <!-- TV Card with Precise Image Link -->
+            <div class="luxury-appliance-card">
+                <div class="appliance-image-frame">
+                    <span class="appliance-tag">BEST TV DEAL</span>
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=500&q=80" alt="Smart 4K UHD LED TV">
+                </div>
+                <div class="appliance-info">
+                    <h3>Smart 4K UHD TVs</h3>
+                    <p>Cinematic borderless smart visual setups bringing crisp ultra-high-definition contrast directly to your living room.</p>
+                    <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="explore-deal-btn">Claim Offer Link <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <!-- Mobile Card with Precise Image Link -->
+            <div class="luxury-appliance-card">
+                <div class="appliance-image-frame">
+                    <span class="appliance-tag">EXCHANGE OFFERS</span>
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="Flagship Smartphone">
+                </div>
+                <div class="appliance-info">
+                    <h3>Next-Gen Smartphones</h3>
+                    <p>Flagship high-performance smartphone models featuring pro-grade camera sensors and heavy-gaming processors.</p>
+                    <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="explore-deal-btn">Claim Offer Link <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <!-- Furniture Card with Precise Image Link -->
+            <div class="luxury-appliance-card">
+                <div class="appliance-image-frame">
+                    <span class="appliance-tag">PREMIUM TIMBER</span>
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=500&q=80" alt="Luxury Home Furniture Settee">
+                </div>
+                <div class="appliance-info">
+                    <h3>Premium Home Furniture</h3>
+                    <p>Elegantly crafted architectural sofa configurations, custom dining configurations, and heavy durability bedding layouts.</p>
+                    <a href="https://www.instagram.com/ganpatiretail/" target="_blank" class="explore-deal-btn">Claim Offer Link <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PAGE 4: SHOWROOM GEOLOCATION SECTION ================= -->
+    <section id="showroom" class="animate-on-scroll">
+        <div class="contact-layout-split">
+            <div class="contact-details-box">
+                <h3>Connect With Us</h3>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Walk straight into Jalna's favorite retail destination or drop us a line today.</p>
+                
+                <a href="tel:08208106817" class="contact-row-item">
+                    <div class="icon-wrapper"><i class="fa-solid fa-phone"></i></div>
+                    <div><strong>082081 06817</strong></div>
+                </a>
+
+                <div class="contact-row-item">
+                    <div class="icon-wrapper"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <strong>Ganpati Electronics</strong><br>
+                        Mahaveer Chowk, opp. Anand Gas Services,<br>
+                        Jalna, Maharashtra 431203
+                    </div>
+                </div>
+
+                <div class="social-media-channels">
+                    <a href="https://www.instagram.com/ganpatiretail?igsh=MWI0ZHExa2VranRjZw==" target="_blank" class="social-channel-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com" target="_blank" class="social-channel-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <!-- Geolocation Embedded Mapping -->
+            <div class="map-embed-frame">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3749.336109968412!2d75.8957735!3d19.8468894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bda57583ba5fd93%3A0x79b5d0b31e7fa7ea!2sGanpati%20Electronics%20-%20Best%20Electronics%20%7C%20Furniture%20%7C%20Mobile%20Phones%20in%20Jalna!5e0!3m2!1sen!2sin!4v1717145000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Layer -->
+    <footer>
+        <p>&copy; 2026 Ganpati Electronics & Furniture (Jalna). All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
